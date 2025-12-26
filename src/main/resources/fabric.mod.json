@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "moddetails",
+  "version": "${version}",
+  "name": "ModDetails",
+  "description": "A lightweight utility mod to view loaded mods. Use /clientmods for local mods and /mods (requires luckperms permission) for server-side mods with hoverable details.",
+  "authors": [
+    "nikipro50"
+  ],
+  "contact": {
+    "sources": "https://github.com/nikipro50/ModDetails"
+  },
+  "license": "MIT",
+  "icon": "assets/moddetails/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "dev.nikipro50.moddetails.client.ModdetailsClient"
+    ],
+    "main": [
+      "dev.nikipro50.moddetails.Moddetails"
+    ]
+  },
+  "mixins": [
+    "moddetails.mixins.json",
+    {
+      "config": "moddetails.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "luckperms": ">=5.4"
+  }
+}
